@@ -1,6 +1,38 @@
 module Nanacl
   VERSION: String
 
+  # file: cumulative_sum_2d.rb
+  class CumulativeSum2D
+    attr_reader rows: Integer
+    attr_reader cols: Integer
+    def initialize: (Array[Array[Integer]] grid) -> void
+    def sum: (Integer top, Integer left, Integer bottom, Integer right) -> Integer
+    def sum_closed: (Integer top, Integer left, Integer bottom, Integer right) -> Integer
+  end
+
+  # file: imos_2d.rb
+  class Imos2D
+    attr_reader rows: Integer
+    attr_reader cols: Integer
+    def initialize: (Integer rows, Integer cols) -> void
+    def add: (Integer top, Integer left, Integer bottom, Integer right, Integer value) -> void
+    def add_closed: (Integer top, Integer left, Integer bottom, Integer right, Integer value) -> void
+    def build: () -> Array[Array[Integer]]
+    alias to_a build
+    def values: () -> Array[Array[Integer]]
+    def []: (Integer row) -> Array[Integer]
+    def applied: (Array[Array[Integer]] base) -> Array[Array[Integer]]
+  end
+
+  # file: interval_set.rb
+  class IntervalSet
+    def initialize: () -> void
+    def intervals: () -> Array[[Integer, Integer]]
+    def find: (Integer x) -> [Integer, Integer]?
+    def add: (Integer left, Integer right) -> Integer
+    def remove: (Integer left, Integer right) -> Integer
+  end
+
   # file: const.rb
   # クソデカ値。（1 << 60）
   BIG: Integer
@@ -167,6 +199,16 @@ module Nanacl
     # グループを取得する。
     def groups: () -> Array[Array[Integer]]
   end
+end
+
+module Kernel
+  # file: nanacl/debug.rb
+  def self?.dbg: [T] (T value) -> T
+  def self?.dbg2: [T] (T value) -> T
+  def self?.dbg3: [T] (T value) -> T
+  def self?.dbgp: [T] (T value) -> T
+  def self?.dbgp2: [T] (T value) -> T
+  def self?.dbgp3: [T] (T value) -> T
 end
 
 class Array[unchecked out Elem] < Object
