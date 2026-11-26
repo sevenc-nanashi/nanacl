@@ -248,6 +248,34 @@ class Integer
 end
 
 module AcLibraryRb
+  # file: nanacl/segtree_ext.rb
+  # 区間を広げると偽から真になる条件を O(log N) で探索する。
+  # 空区間で真なら指定端点、該当なしなら nil。条件は副作用なし・単調であること。
+  class Segtree[S]
+    # [left, r) が条件を満たす最小の r。
+    def min_right: (Integer left) { (S value) -> boolish } -> Integer?
+    # [l, right) が条件を満たす最大の l。
+    def max_left: (Integer right) { (S value) -> boolish } -> Integer?
+  end
+
+  class SegTree = Segtree
+
+  # file: nanacl/fenwick_tree_ext.rb
+  # 区間和の条件を O(log N) で探索する。端点は 0..size。
+  # 条件は副作用なし・単調であること。要素が非負なら和の大小は単調になる。
+  class FenwickTree
+    # [left, r) が条件を満たす最大の r。空区間で真、区間を広げると真から偽。
+    def max_right: (Integer left) { (Integer sum) -> boolish } -> Integer
+    # [l, right) が条件を満たす最小の l。空区間で真、区間を広げると真から偽。
+    def min_left: (Integer right) { (Integer sum) -> boolish } -> Integer
+    # [left, r) が条件を満たす最小の r。区間を広げると偽から真。
+    # 空区間で真なら left、該当なしなら nil。
+    def min_right: (Integer left) { (Integer sum) -> boolish } -> Integer?
+    # [l, right) が条件を満たす最大の l。区間を広げると偽から真。
+    # 空区間で真なら right、該当なしなら nil。
+    def max_left: (Integer right) { (Integer sum) -> boolish } -> Integer?
+  end
+
   class ModInt < Numeric
     def val: () -> Integer
 
