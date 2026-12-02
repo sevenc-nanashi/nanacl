@@ -4,6 +4,10 @@ require "ac-library-rb/fenwick_tree"
 
 module AcLibraryRb
   class FenwickTree
+    def to_a
+      (0...@size).map { |i| sum(i, i + 1) }
+    end
+
     def max_right(left)
       unless (0..@size).cover?(left)
         raise ArgumentError, "left must satisfy 0 <= left <= size"
