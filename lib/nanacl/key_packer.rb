@@ -6,6 +6,10 @@ module Nanacl
       @maxes = maxes
     end
 
+    def size
+      @maxes.reduce(1) { |product, max| product * (max + 1) }
+    end
+
     def pack(*values)
       raise ArgumentError, "number of values must match number of maxes" if values.size != @maxes.size
 
