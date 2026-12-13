@@ -229,6 +229,14 @@ class Array[unchecked out Elem] < Object
   # file: bsearch_right.rb
   # bsearch_indexのfind-maximum版。
   def bsearch_index_right: () { (Elem) -> boolish } -> (Integer | nil)
+
+  # file: next_permutation.rb
+  # 要素を `<=>` で比較し、辞書順で次の順列を新しい配列として返す。次がなければ nil。O(N)。
+  def next_permutation: () -> Array[Elem]?
+
+  # file: next_permutation.rb
+  # 辞書順で次の順列に並べ替え、self を返す。次がなければ配列を変更せず nil。O(N)。
+  def next_permutation!: () -> self?
 end
 
 class Range[out Elem] < Object
