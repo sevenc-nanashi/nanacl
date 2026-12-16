@@ -1,15 +1,17 @@
 # frozen_string_literal: true
+# rubocop:disable Style/GlobalVars
+# NOTE: グローバル変数のほうが早いのでグローバル変数を使う
 
 require "ac-library-rb/modint"
 
 module Nanacl
   class LazyModInt < Numeric
     def self.set_mod(mod) # rubocop:disable Naming/AccessorMethodName
-      AcLibraryRb::ModInt.set_mod(mod)
+      $_nanacl_lazy_modint_mod = mod
     end
 
     def self.mod
-      AcLibraryRb::ModInt.mod
+      $_nanacl_lazy_modint_mod
     end
 
     def initialize(value = 0)
@@ -86,3 +88,5 @@ class Integer # rubocop:disable Style/OneClassPerFile
     Nanacl::LazyModInt.new(self)
   end
 end
+
+# rubocop:enable Style/GlobalVars
