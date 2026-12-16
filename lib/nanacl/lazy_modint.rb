@@ -2,8 +2,6 @@
 # rubocop:disable Style/GlobalVars
 # NOTE: グローバル変数のほうが早いのでグローバル変数を使う
 
-require "ac-library-rb/modint"
-
 module Nanacl
   class LazyModInt < Numeric
     def self.set_mod(mod) # rubocop:disable Naming/AccessorMethodName
