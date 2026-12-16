@@ -1,6 +1,33 @@
 module Nanacl
   VERSION: String
 
+  # file: lazy_modint.rb
+  class LazyModInt < Numeric
+    type operand = Integer | LazyModInt
+    def self.set_mod: (Integer mod) -> bool
+    def self.mod: () -> Integer
+    def initialize: (?Integer value) -> void
+    def +: (operand other) -> LazyModInt
+    def -: (operand other) -> LazyModInt
+    def -@: () -> LazyModInt
+    def *: (operand other) -> LazyModInt
+    def /: (operand other) -> LazyModInt
+    def inv: () -> LazyModInt
+    def **: (Integer other) -> LazyModInt
+    alias pow **
+    def coerce: (Integer other) -> [LazyModInt, LazyModInt]
+    def to_i: () -> Integer
+    alias val to_i
+    alias to_int to_i
+    def to_s: () -> String
+    def ==: (untyped other) -> bool
+    attr_reader raw: Integer
+
+    private
+
+    def operand: (operand other) -> Integer
+  end
+
   # file: cumulative_sum_2d.rb
   class CumulativeSum2D
     attr_reader rows: Integer
@@ -246,6 +273,9 @@ class Range[out Elem] < Object
 end
 
 class Integer
+  # file: lazy_modint.rb
+  def to_m: () -> Nanacl::LazyModInt
+
   # file: ac-library-rb/modint
   def to_modint: () -> AcLibraryRb::ModInt
 
@@ -285,6 +315,9 @@ module AcLibraryRb
   end
 
   class ModInt < Numeric
+    def self.set_mod: (Integer mod) -> bool
+    def self.mod: () -> Integer
+    def inv: () -> ModInt
     def val: () -> Integer
 
     # file: factorial.rb
