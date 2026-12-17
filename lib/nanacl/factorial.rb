@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 # rubocop:disable Style/GlobalVars
-require "ac-library-rb/modint"
 
 $nanacl_factorial_cache = []
 
@@ -11,7 +10,7 @@ module Nanacl
     def prepare(n)
       return if $nanacl_factorial_cache.size > n
       if $nanacl_factorial_cache.empty?
-        $nanacl_factorial_cache << 1.to_modint
+        $nanacl_factorial_cache << 1.to_m
       end
 
       ($nanacl_factorial_cache.size..n).each do |i|
@@ -20,7 +19,7 @@ module Nanacl
     end
 
     def n_permute_k(n, k)
-      return 0.to_modint if n < 0 || k < 0 || k > n
+      return 0.to_m if n < 0 || k < 0 || k > n
 
       n_permute_k!(n, k)
     end
@@ -34,7 +33,7 @@ module Nanacl
     end
 
     def n_choose_k(n, k)
-      return 0.to_modint if n < 0 || k < 0 || k > n
+      return 0.to_m if n < 0 || k < 0 || k > n
 
       n_choose_k!(n, k)
     end
@@ -49,7 +48,7 @@ module Nanacl
     end
 
     def n_multichoose_k(n, k)
-      return 0.to_modint if n <= 0 || k < 0
+      return 0.to_m if n <= 0 || k < 0
 
       n_multichoose_k!(n, k)
     end
@@ -62,7 +61,7 @@ module Nanacl
     end
 
     def n_multichoose_k_at_least_one(n, k)
-      return 0.to_modint if n <= 0 || k < 0 || k < n
+      return 0.to_m if n <= 0 || k < 0 || k < n
 
       n_multichoose_k_at_least_one!(n, k)
     end
@@ -71,16 +70,23 @@ module Nanacl
       if n <= 0 || k < 0
         raise ArgumentError, "n must be positive and k must be non-negative"
       end
-      return 0.to_modint if k < n
+      return 0.to_m if k < n
 
       n_choose_k!(k - 1, n - 1)
+    end
+  end
+
+  class LazyModInt
+    def factorial
+      Nanacl::Factorial.prepare(to_i)
+      $nanacl_factorial_cache[to_i]
     end
   end
 end
 
 class Integer # rubocop:disable Style/OneClassPerFile
   def factorial
-    return 0.to_modint if self < 0
+    return 0.to_m if self < 0
 
     factorial!
   end
