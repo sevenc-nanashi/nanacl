@@ -35,5 +35,12 @@ module Nanacl
       end
       values
     end
+
+    def unpack_at(key, index)
+      raise ArgumentError, "index #{index} is out of bounds" if index < 0 || index >= @maxes.size
+
+      multiplier = @maxes[0...index].reduce(1) { |product, max| product * (max + 1) }
+      (key / multiplier) % (@maxes[index] + 1)
+    end
   end
 end
