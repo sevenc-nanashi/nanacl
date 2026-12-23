@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Load ACL first so Integer#to_m is defined by LazyModInt.
+require "ac-library-rb/modint"
 require "nanacl"
 
 RSpec.configure do |config|

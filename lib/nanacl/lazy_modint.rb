@@ -35,11 +35,11 @@ module Nanacl
     end
 
     def /(other)
-      self * operand(other).to_modint.inv.val
+      self * inverse(operand(other))
     end
 
     def inv
-      LazyModInt.new(@raw.to_modint.inv.val)
+      LazyModInt.new(inverse(@raw))
     end
 
     def **(other)
@@ -74,6 +74,23 @@ module Nanacl
     attr_reader :raw
 
     private
+
+    def inverse(value)
+      mod = LazyModInt.mod
+      a = mod
+      b = value % mod
+      x = 0
+      y = 1
+      until b.zero?
+        q, r = a.divmod(b)
+        a = b
+        b = r
+        x, y = y, x - (q * y)
+      end
+      raise RangeError, "no inverse" unless a == 1
+
+      x % mod
+    end
 
     def operand(other)
       other.is_a?(LazyModInt) ? other.raw : other

@@ -33,9 +33,9 @@ RSpec.describe "Nanacl::LazyModInt" do
     expect(value).to eq((mod - 2).to_m)
   end
 
-  it "uses the same modulus as ModInt for powers and division" do
+  it "uses the configured modulus for powers and division" do
     value = (mod + 3).to_m
-    expect((value**50).val).to eq((3.to_modint**50).val)
+    expect((value**50).val).to eq(3.pow(50, mod))
     expect((6.to_m / value).val).to eq(2)
     expect((value * value.inv).val).to eq(1)
   end

@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 require "ac-library-rb/modint"
+require "nanacl/lazy_modint"
+require "nanacl/factorial"
 
 AcLibraryRb::ModInt.set_mod(998_244_353)
-
-require "nanacl/factorial"
+Nanacl::LazyModInt.set_mod(998_244_353)
 
 RSpec.describe "Nanacl::Factorial" do
   describe ".n_permute_k" do
