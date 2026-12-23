@@ -2,14 +2,34 @@ module Nanacl
   VERSION: String
 
   # file: fast_segtree.rb
-  class FastSegtree[S] < AcLibraryRb::Segtree[S]
+  class FastSegtree[S < Object] < AcLibraryRb::Segtree[S]
+    module Buffered[T < Object] : FastSegtree[T]
+      @e: T
+      @d: Array[T]
+      @writer: ^(T, T, T) -> void
+      def update: (Integer) -> void
+      def all_prod: () -> T
+
+      private
+
+      def buffer: () -> T
+      def combine: (T, T, T) -> T
+    end
+
+    @e: S
     def initialize: (Array[S] | Integer values, S identity) { (S, S) [self: top] -> S } -> void
+                  | (Array[S] | Integer values, S identity) { (S, S, S dst) [self: top] -> void } -> void
     def set: (Integer i, S value) -> void
     alias []= set
     def prod: (Integer left, Integer right) -> S
             | (Range[Integer?] range) -> S
     def max_right: (Integer left) { (S) -> boolish } -> Integer
     def min_left: (Integer right) { (S) -> boolish } -> Integer
+
+    private
+
+    def buffer: () -> S
+    def combine: (S, S, S) -> S
   end
 
   # file: lazy_modint.rb
