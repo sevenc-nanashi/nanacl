@@ -1,6 +1,17 @@
 module Nanacl
   VERSION: String
 
+  # file: fast_segtree.rb
+  class FastSegtree[S] < AcLibraryRb::Segtree[S]
+    def initialize: (Array[S] | Integer values, S identity) { (S, S) [self: top] -> S } -> void
+    def set: (Integer i, S value) -> void
+    alias []= set
+    def prod: (Integer left, Integer right) -> S
+            | (Range[Integer?] range) -> S
+    def max_right: (Integer left) { (S) -> boolish } -> Integer
+    def min_left: (Integer right) { (S) -> boolish } -> Integer
+  end
+
   # file: lazy_modint.rb
   class LazyModInt < Numeric
     type operand = Integer | LazyModInt
@@ -290,6 +301,17 @@ module AcLibraryRb
   # 区間を広げると偽から真になる条件を O(log N) で探索する。
   # 空区間で真なら指定端点、該当なしなら nil。条件は副作用なし・単調であること。
   class Segtree[S]
+    attr_reader leaf_size: Integer
+    attr_reader n: Integer
+    attr_reader d: Array[S]
+    interface _Operation[T]
+      def call: (T, T) -> T
+    end
+    attr_reader op: _Operation[S]
+    def update: (Integer i) -> void
+    def get: (Integer i) -> S
+    alias [] get
+    def all_prod: () -> S
     # [left, r) が条件を満たす最小の r。
     def min_right: (Integer left) { (S value) -> boolish } -> Integer?
     # [l, right) が条件を満たす最大の l。
